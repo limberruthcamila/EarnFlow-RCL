@@ -1,0 +1,3981 @@
+/* ============================================================
+   EARNFLOW — PROFESSIONAL STYLESHEET
+   Versión: 2.0
+   Autor: EarnFlow Team
+   Descripción: Hoja de estilos completa y profesional para la
+   aplicación EarnFlow. Organizada en secciones claras para
+   facilitar el mantenimiento y la comprensión.
+   ============================================================ */
+
+/* ============================================================
+   SECCIÓN 1: IMPORTACIÓN DE FUENTES
+   Importamos dos fuentes de Google Fonts:
+   - Space Grotesk: para títulos y encabezados (moderna y geométrica)
+   - Inter: para el cuerpo de texto (altamente legible y neutral)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   SECCIÓN 2: RESET CSS
+   Eliminamos márgenes, paddings y definimos box-sizing global.
+   Esto asegura que todos los navegadores partan del mismo punto.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* ============================================================
+   SECCIÓN 3: VARIABLES CSS (DESIGN TOKENS)
+   Paleta de colores, tipografía, espaciado, bordes y sombras.
+   Todo el sistema de diseño centralizado aquí para cambios
+   globales rápidos.
+   ============================================================ */
+
+:root {
+  /* --- Colores principales --- */
+  --bg: hsl(210, 30%, 8%);
+  --bg-secondary: hsl(210, 28%, 10%);
+  --bg-tertiary: hsl(210, 26%, 13%);
+  --fg: hsl(210, 20%, 95%);
+  --fg-secondary: hsl(210, 15%, 75%);
+  --fg-tertiary: hsl(210, 12%, 55%);
+
+  /* --- Tarjetas y superficies --- */
+  --card: hsl(210, 25%, 12%);
+  --card-70: hsla(210, 25%, 12%, 0.7);
+  --card-hover: hsl(210, 25%, 15%);
+  --card-active: hsl(210, 25%, 18%);
+  --surface: hsl(210, 22%, 16%);
+  --surface-hover: hsl(210, 22%, 19%);
+
+  /* --- Color primario (verde esmeralda) --- */
+  --primary: hsl(160, 72%, 40%);
+  --primary-light: hsl(160, 72%, 50%);
+  --primary-dark: hsl(160, 72%, 30%);
+  --primary-fg: hsl(210, 30%, 8%);
+  --primary-10: hsla(160, 72%, 40%, 0.1);
+  --primary-20: hsla(160, 72%, 40%, 0.2);
+  --primary-30: hsla(160, 72%, 40%, 0.3);
+  --primary-50: hsla(160, 72%, 40%, 0.5);
+
+  /* --- Color de acento (azul cielo) --- */
+  --accent: hsl(199, 89%, 48%);
+  --accent-light: hsl(199, 89%, 58%);
+  --accent-dark: hsl(199, 89%, 38%);
+  --accent-10: hsla(199, 89%, 48%, 0.1);
+  --accent-20: hsla(199, 89%, 48%, 0.2);
+  --accent-30: hsla(199, 89%, 48%, 0.3);
+
+  /* --- Color de advertencia (ámbar) --- */
+  --warning: hsl(38, 92%, 50%);
+  --warning-light: hsl(38, 92%, 60%);
+  --warning-dark: hsl(38, 92%, 40%);
+  --warning-10: hsla(38, 92%, 50%, 0.1);
+  --warning-20: hsla(38, 92%, 50%, 0.2);
+  --warning-30: hsla(38, 92%, 50%, 0.3);
+
+  /* --- Color destructivo (rojo) --- */
+  --destructive: hsl(0, 72%, 51%);
+  --destructive-light: hsl(0, 72%, 61%);
+  --destructive-dark: hsl(0, 72%, 41%);
+  --destructive-10: hsla(0, 72%, 51%, 0.1);
+  --destructive-20: hsla(0, 72%, 51%, 0.2);
+
+  /* --- Color de éxito (verde) --- */
+  --success: hsl(142, 71%, 45%);
+  --success-light: hsl(142, 71%, 55%);
+  --success-dark: hsl(142, 71%, 35%);
+  --success-10: hsla(142, 71%, 45%, 0.1);
+  --success-20: hsla(142, 71%, 45%, 0.2);
+
+  /* --- Colores neutrales / atenuados --- */
+  --muted: hsl(210, 20%, 16%);
+  --muted-fg: hsl(210, 15%, 55%);
+  --muted-hover: hsl(210, 20%, 20%);
+
+  /* --- Bordes --- */
+  --border: hsl(210, 20%, 20%);
+  --border-30: hsla(210, 20%, 20%, 0.3);
+  --border-50: hsla(210, 20%, 20%, 0.5);
+  --border-strong: hsl(210, 20%, 28%);
+
+  /* --- Tipografías --- */
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* --- Tamaños de fuente --- */
+  --text-xxs: 0.625rem;   /* 10px */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-md: 1.125rem;    /* 18px */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 1.875rem;   /* 30px */
+  --text-3xl: 2.25rem;    /* 36px */
+  --text-4xl: 3rem;       /* 48px */
+
+  /* --- Pesos de fuente --- */
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  /* --- Espaciado (escala 4px) --- */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* --- Bordes redondeados --- */
+  --radius-sm: 0.375rem;   /* 6px */
+  --radius: 0.75rem;       /* 12px */
+  --radius-md: 0.875rem;   /* 14px */
+  --radius-lg: 1rem;       /* 16px */
+  --radius-xl: 1.25rem;    /* 20px */
+  --radius-2xl: 1.5rem;    /* 24px */
+  --radius-full: 9999px;
+
+  /* --- Sombras --- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+  --shadow-glow-primary: 0 0 30px -5px var(--primary-30);
+  --shadow-glow-accent: 0 0 30px -5px var(--accent-30);
+  --shadow-glow-warning: 0 0 30px -5px var(--warning-30);
+
+  /* --- Transiciones --- */
+  --transition-fast: 150ms ease;
+  --transition: 200ms ease;
+  --transition-slow: 300ms ease;
+  --transition-bounce: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* --- Z-index (capas) --- */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 100;
+  --z-tooltip: 110;
+}
+
+/* ============================================================
+   SECCIÓN 4: ESTILOS BASE DEL DOCUMENTO
+   Configuración del cuerpo, encabezados y elementos base.
+   ============================================================ */
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at top left, hsla(199, 89%, 48%, 0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, hsla(160, 72%, 40%, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Fondo con efecto de ruido sutil */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: -1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* --- Encabezados --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+h1 { font-size: var(--text-2xl); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4 { font-size: var(--text-md); }
+h5 { font-size: var(--text-base); }
+h6 { font-size: var(--text-sm); }
+
+/* --- Links --- */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--primary-light);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- Listas --- */
+ul, ol {
+  list-style: none;
+}
+
+/* --- Párrafos --- */
+p {
+  line-height: 1.7;
+  color: var(--fg-secondary);
+}
+
+/* --- Focus visible para accesibilidad --- */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* --- Selección de texto --- */
+::selection {
+  background-color: var(--primary-30);
+  color: var(--fg);
+}
+
+/* --- Scrollbar personalizado --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-fg);
+}
+
+/* ============================================================
+   SECCIÓN 5: UTILIDADES DE TEXTO
+   Clases de tamaño de fuente, peso, color y alineación.
+   ============================================================ */
+
+/* --- Tamaños de texto --- */
+.text-xxs   { font-size: var(--text-xxs); }
+.text-xs    { font-size: var(--text-xs); }
+.text-sm    { font-size: var(--text-sm); }
+.text-base  { font-size: var(--text-base); }
+.text-md    { font-size: var(--text-md); }
+.text-lg    { font-size: var(--text-lg); }
+.text-xl    { font-size: var(--text-xl); }
+.text-2xl   { font-size: var(--text-2xl); }
+.text-3xl   { font-size: var(--text-3xl); }
+.text-4xl   { font-size: var(--text-4xl); }
+
+/* --- Pesos de texto --- */
+.font-light    { font-weight: var(--font-light); }
+.font-normal   { font-weight: var(--font-normal); }
+.font-medium   { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold     { font-weight: var(--font-bold); }
+.font-extrabold{ font-weight: var(--font-extrabold); }
+
+/* --- Colores de texto --- */
+.text-primary     { color: var(--primary); }
+.text-accent      { color: var(--accent); }
+.text-warning     { color: var(--warning); }
+.text-destructive { color: var(--destructive); }
+.text-success     { color: var(--success); }
+.text-muted       { color: var(--muted-fg); }
+.text-secondary   { color: var(--fg-secondary); }
+.text-fg          { color: var(--fg); }
+.text-white       { color: #ffffff; }
+
+/* --- Alineación de texto --- */
+.text-left   { text-align: left; }
+.text-center { text-align: center; }
+.text-right  { text-align: right; }
+
+/* --- Transformación de texto --- */
+.uppercase   { text-transform: uppercase; }
+.lowercase   { text-transform: lowercase; }
+.capitalize  { text-transform: capitalize; }
+.normal-case { text-transform: none; }
+
+/* --- Decoración de texto --- */
+.underline    { text-decoration: underline; }
+.line-through { text-decoration: line-through; }
+.no-underline { text-decoration: none; }
+
+/* --- Espaciado de letras --- */
+.tracking-tight  { letter-spacing: -0.025em; }
+.tracking-normal { letter-spacing: 0; }
+.tracking-wide   { letter-spacing: 0.025em; }
+.tracking-wider  { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+
+/* --- Línea de altura --- */
+.leading-none    { line-height: 1; }
+.leading-tight   { line-height: 1.25; }
+.leading-snug    { line-height: 1.375; }
+.leading-normal  { line-height: 1.5; }
+.leading-relaxed { line-height: 1.625; }
+.leading-loose   { line-height: 2; }
+
+/* --- Truncado --- */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* ============================================================
+   SECCIÓN 6: UTILIDADES DE VISIBILIDAD Y DISPLAY
+   Clases para mostrar/ocultar elementos y controlar el display.
+   ============================================================ */
+
+.hidden       { display: none !important; }
+.visible      { visibility: visible; }
+.invisible    { visibility: hidden; }
+.block        { display: block; }
+.inline       { display: inline; }
+.inline-block { display: inline-block; }
+.contents     { display: contents; }
+
+/* ============================================================
+   SECCIÓN 7: UTILIDADES DE FLEXBOX
+   Sistema completo de flexbox para layout de componentes.
+   ============================================================ */
+
+.flex          { display: flex; }
+.inline-flex   { display: inline-flex; }
+.flex-col      { flex-direction: column; }
+.flex-row      { flex-direction: row; }
+.flex-row-reverse  { flex-direction: row-reverse; }
+.flex-col-reverse  { flex-direction: column-reverse; }
+.flex-wrap     { flex-wrap: wrap; }
+.flex-nowrap   { flex-wrap: nowrap; }
+.flex-1        { flex: 1; min-width: 0; }
+.flex-auto     { flex: 1 1 auto; }
+.flex-none     { flex: none; }
+.flex-shrink-0 { flex-shrink: 0; }
+.flex-grow     { flex-grow: 1; }
+
+/* --- Alineación de elementos (cross-axis) --- */
+.items-start    { align-items: flex-start; }
+.items-center   { align-items: center; }
+.items-end      { align-items: flex-end; }
+.items-baseline { align-items: baseline; }
+.items-stretch  { align-items: stretch; }
+
+/* --- Alineación de contenido (main-axis) --- */
+.justify-start   { justify-content: flex-start; }
+.justify-center  { justify-content: center; }
+.justify-end     { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around  { justify-content: space-around; }
+.justify-evenly  { justify-content: space-evenly; }
+
+/* --- Gap (espacio entre elementos flex/grid) --- */
+.gap-0  { gap: 0; }
+.gap-1  { gap: var(--space-1); }
+.gap-2  { gap: var(--space-2); }
+.gap-3  { gap: var(--space-3); }
+.gap-4  { gap: var(--space-4); }
+.gap-5  { gap: var(--space-5); }
+.gap-6  { gap: var(--space-6); }
+.gap-8  { gap: var(--space-8); }
+.gap-10 { gap: var(--space-10); }
+
+.gap-x-2  { column-gap: var(--space-2); }
+.gap-x-4  { column-gap: var(--space-4); }
+.gap-y-2  { row-gap: var(--space-2); }
+.gap-y-4  { row-gap: var(--space-4); }
+
+/* ============================================================
+   SECCIÓN 8: UTILIDADES DE GRID
+   Sistema de cuadrícula (grid) para layouts complejos.
+   ============================================================ */
+
+.grid           { display: grid; }
+.inline-grid    { display: inline-grid; }
+
+.grid-cols-1    { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2    { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3    { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-cols-4    { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid-cols-5    { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid-cols-6    { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.col-span-1     { grid-column: span 1 / span 1; }
+.col-span-2     { grid-column: span 2 / span 2; }
+.col-span-3     { grid-column: span 3 / span 3; }
+.col-span-4     { grid-column: span 4 / span 4; }
+.col-span-full  { grid-column: 1 / -1; }
+
+.place-center   { place-items: center; }
+.place-start    { place-items: start; }
+.place-end      { place-items: end; }
+
+/* ============================================================
+   SECCIÓN 9: UTILIDADES DE ANCHO Y ALTO
+   Clases de dimensiones para elementos.
+   ============================================================ */
+
+/* --- Anchos --- */
+.w-auto   { width: auto; }
+.w-full   { width: 100%; }
+.w-screen { width: 100vw; }
+.w-fit    { width: fit-content; }
+.w-min    { width: min-content; }
+.w-max    { width: max-content; }
+
+/* --- Máximos anchos --- */
+.max-w-xs  { max-width: 20rem; }
+.max-w-sm  { max-width: 24rem; }
+.max-w-md  { max-width: 28rem; }
+.max-w-lg  { max-width: 32rem; }
+.max-w-xl  { max-width: 36rem; }
+.max-w-2xl { max-width: 42rem; }
+.max-w-full{ max-width: 100%; }
+
+/* --- Altos --- */
+.h-auto    { height: auto; }
+.h-full    { height: 100%; }
+.h-screen  { height: 100vh; }
+.h-fit     { height: fit-content; }
+
+/* --- Anchos específicos en rem --- */
+.w-4  { width: 1rem; }
+.w-5  { width: 1.25rem; }
+.w-6  { width: 1.5rem; }
+.w-8  { width: 2rem; }
+.w-10 { width: 2.5rem; }
+.w-12 { width: 3rem; }
+.w-16 { width: 4rem; }
+.w-20 { width: 5rem; }
+.w-24 { width: 6rem; }
+.w-32 { width: 8rem; }
+
+/* --- Altos específicos en rem --- */
+.h-4  { height: 1rem; }
+.h-5  { height: 1.25rem; }
+.h-6  { height: 1.5rem; }
+.h-8  { height: 2rem; }
+.h-10 { height: 2.5rem; }
+.h-12 { height: 3rem; }
+.h-16 { height: 4rem; }
+.h-20 { height: 5rem; }
+.h-24 { height: 6rem; }
+.h-32 { height: 8rem; }
+
+/* --- Cuadrados --- */
+.size-4  { width: 1rem;    height: 1rem; }
+.size-5  { width: 1.25rem; height: 1.25rem; }
+.size-6  { width: 1.5rem;  height: 1.5rem; }
+.size-8  { width: 2rem;    height: 2rem; }
+.size-10 { width: 2.5rem;  height: 2.5rem; }
+.size-12 { width: 3rem;    height: 3rem; }
+.size-16 { width: 4rem;    height: 4rem; }
+
+/* ============================================================
+   SECCIÓN 10: UTILIDADES DE PADDING Y MARGIN
+   Espaciado interno y externo para todos los lados.
+   ============================================================ */
+
+/* --- Padding general --- */
+.p-0  { padding: 0; }
+.p-1  { padding: var(--space-1); }
+.p-2  { padding: var(--space-2); }
+.p-3  { padding: var(--space-3); }
+.p-4  { padding: var(--space-4); }
+.p-5  { padding: var(--space-5); }
+.p-6  { padding: var(--space-6); }
+.p-8  { padding: var(--space-8); }
+.p-10 { padding: var(--space-10); }
+.p-12 { padding: var(--space-12); }
+
+/* --- Padding eje X (izquierda y derecha) --- */
+.px-0  { padding-left: 0; padding-right: 0; }
+.px-1  { padding-left: var(--space-1); padding-right: var(--space-1); }
+.px-2  { padding-left: var(--space-2); padding-right: var(--space-2); }
+.px-3  { padding-left: var(--space-3); padding-right: var(--space-3); }
+.px-4  { padding-left: var(--space-4); padding-right: var(--space-4); }
+.px-5  { padding-left: var(--space-5); padding-right: var(--space-5); }
+.px-6  { padding-left: var(--space-6); padding-right: var(--space-6); }
+.px-8  { padding-left: var(--space-8); padding-right: var(--space-8); }
+
+/* --- Padding eje Y (arriba y abajo) --- */
+.py-0  { padding-top: 0; padding-bottom: 0; }
+.py-1  { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+.py-2  { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+.py-3  { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.py-4  { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+.py-5  { padding-top: var(--space-5); padding-bottom: var(--space-5); }
+.py-6  { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.py-8  { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+.py-10 { padding-top: var(--space-10); padding-bottom: var(--space-10); }
+.py-12 { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.py-16 { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+
+/* --- Padding individual --- */
+.pt-2 { padding-top: var(--space-2); }
+.pt-3 { padding-top: var(--space-3); }
+.pt-4 { padding-top: var(--space-4); }
+.pt-6 { padding-top: var(--space-6); }
+.pr-2 { padding-right: var(--space-2); }
+.pr-4 { padding-right: var(--space-4); }
+.pb-2 { padding-bottom: var(--space-2); }
+.pb-4 { padding-bottom: var(--space-4); }
+.pb-6 { padding-bottom: var(--space-6); }
+.pl-2 { padding-left: var(--space-2); }
+.pl-4 { padding-left: var(--space-4); }
+
+/* --- Margin general --- */
+.m-0   { margin: 0; }
+.m-1   { margin: var(--space-1); }
+.m-2   { margin: var(--space-2); }
+.m-4   { margin: var(--space-4); }
+.m-auto{ margin: auto; }
+
+/* --- Margin eje X --- */
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mx-2    { margin-left: var(--space-2); margin-right: var(--space-2); }
+.mx-4    { margin-left: var(--space-4); margin-right: var(--space-4); }
+
+/* --- Margin eje Y --- */
+.my-2  { margin-top: var(--space-2); margin-bottom: var(--space-2); }
+.my-4  { margin-top: var(--space-4); margin-bottom: var(--space-4); }
+.my-6  { margin-top: var(--space-6); margin-bottom: var(--space-6); }
+
+/* --- Margin individual --- */
+.mt-1  { margin-top: var(--space-1); }
+.mt-2  { margin-top: var(--space-2); }
+.mt-3  { margin-top: var(--space-3); }
+.mt-4  { margin-top: var(--space-4); }
+.mt-6  { margin-top: var(--space-6); }
+.mt-8  { margin-top: var(--space-8); }
+.mr-2  { margin-right: var(--space-2); }
+.mr-4  { margin-right: var(--space-4); }
+.mb-1  { margin-bottom: var(--space-1); }
+.mb-2  { margin-bottom: var(--space-2); }
+.mb-3  { margin-bottom: var(--space-3); }
+.mb-4  { margin-bottom: var(--space-4); }
+.mb-6  { margin-bottom: var(--space-6); }
+.mb-8  { margin-bottom: var(--space-8); }
+.ml-2  { margin-left: var(--space-2); }
+.ml-4  { margin-left: var(--space-4); }
+.ml-auto { margin-left: auto; }
+.mr-auto { margin-right: auto; }
+
+/* ============================================================
+   SECCIÓN 11: UTILIDADES DE ESPACIADO ENTRE HIJOS (SPACE)
+   Espacio vertical y horizontal entre hijos directos.
+   ============================================================ */
+
+.space-y > * + *    { margin-top: var(--space-4); }
+.space-y-sm > * + * { margin-top: var(--space-3); }
+.space-y-lg > * + * { margin-top: var(--space-6); }
+.space-y-xl > * + * { margin-top: var(--space-8); }
+.space-y-2 > * + *  { margin-top: var(--space-2); }
+.space-x > * + *    { margin-left: var(--space-4); }
+.space-x-sm > * + * { margin-left: var(--space-3); }
+.space-x-2 > * + *  { margin-left: var(--space-2); }
+
+/* ============================================================
+   SECCIÓN 12: UTILIDADES DE POSICIONAMIENTO
+   Clases de position, z-index, inset para elementos posicionados.
+   ============================================================ */
+
+.relative  { position: relative; }
+.absolute  { position: absolute; }
+.fixed     { position: fixed; }
+.sticky    { position: sticky; }
+.static    { position: static; }
+
+.inset-0   { top: 0; right: 0; bottom: 0; left: 0; }
+.top-0     { top: 0; }
+.top-4     { top: var(--space-4); }
+.right-0   { right: 0; }
+.right-4   { right: var(--space-4); }
+.bottom-0  { bottom: 0; }
+.bottom-4  { bottom: var(--space-4); }
+.left-0    { left: 0; }
+.left-4    { left: var(--space-4); }
+
+.z-0    { z-index: 0; }
+.z-10   { z-index: var(--z-dropdown); }
+.z-20   { z-index: var(--z-sticky); }
+.z-30   { z-index: var(--z-fixed); }
+.z-50   { z-index: var(--z-modal); }
+.z-100  { z-index: var(--z-toast); }
+
+/* ============================================================
+   SECCIÓN 13: UTILIDADES DE OVERFLOW Y CURSOR
+   Control del desbordamiento de contenido y cursor del mouse.
+   ============================================================ */
+
+.overflow-hidden   { overflow: hidden; }
+.overflow-auto     { overflow: auto; }
+.overflow-scroll   { overflow: scroll; }
+.overflow-x-auto   { overflow-x: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-y-auto   { overflow-y: auto; }
+.overflow-y-hidden { overflow-y: hidden; }
+
+.cursor-pointer   { cursor: pointer; }
+.cursor-default   { cursor: default; }
+.cursor-not-allowed { cursor: not-allowed; }
+.cursor-text      { cursor: text; }
+.cursor-grab      { cursor: grab; }
+.cursor-grabbing  { cursor: grabbing; }
+
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
+.select-none  { user-select: none; }
+.select-text  { user-select: text; }
+.select-all   { user-select: all; }
+
+/* ============================================================
+   SECCIÓN 14: UTILIDADES DE BORDE Y BORDER RADIUS
+   Estilos de borde: ancho, color, radio y estilo.
+   ============================================================ */
+
+.border        { border: 1px solid var(--border-30); }
+.border-2      { border: 2px solid var(--border-30); }
+.border-t      { border-top: 1px solid var(--border-30); }
+.border-b      { border-bottom: 1px solid var(--border-30); }
+.border-l      { border-left: 1px solid var(--border-30); }
+.border-r      { border-right: 1px solid var(--border-30); }
+.border-none   { border: none; }
+
+.border-primary     { border-color: var(--primary); }
+.border-accent      { border-color: var(--accent); }
+.border-destructive { border-color: var(--destructive); }
+.border-warning     { border-color: var(--warning); }
+.border-success     { border-color: var(--success); }
+.border-muted       { border-color: var(--border-30); }
+
+.rounded-none { border-radius: 0; }
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded      { border-radius: var(--radius); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-xl   { border-radius: var(--radius-xl); }
+.rounded-2xl  { border-radius: var(--radius-2xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* ============================================================
+   SECCIÓN 15: UTILIDADES DE OPACIDAD Y FONDO
+   Opacidades, fondos de color y gradientes de utilidad.
+   ============================================================ */
+
+.opacity-0   { opacity: 0; }
+.opacity-25  { opacity: 0.25; }
+.opacity-50  { opacity: 0.5; }
+.opacity-75  { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+.bg-transparent { background: transparent; }
+.bg-card     { background: var(--card); }
+.bg-muted    { background: var(--muted); }
+.bg-surface  { background: var(--surface); }
+.bg-bg       { background: var(--bg); }
+.bg-primary-10  { background: var(--primary-10); }
+.bg-primary-20  { background: var(--primary-20); }
+.bg-accent-10   { background: var(--accent-10); }
+.bg-accent-20   { background: var(--accent-20); }
+.bg-warning-10  { background: var(--warning-10); }
+.bg-warning-20  { background: var(--warning-20); }
+.bg-destructive-10 { background: var(--destructive-10); }
+.bg-destructive-20 { background: var(--destructive-20); }
+.bg-success-10  { background: var(--success-10); }
+.bg-success-20  { background: var(--success-20); }
+
+/* ============================================================
+   SECCIÓN 16: GRADIENTES PROFESIONALES
+   Gradientes predefinidos para uso en componentes y fondos.
+   ============================================================ */
+
+/* --- Gradientes de fondo --- */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.gradient-reverse {
+  background: linear-gradient(135deg, var(--accent), var(--primary));
+}
+
+.gradient-warm {
+  background: linear-gradient(135deg, var(--warning), hsl(30, 90%, 55%));
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, var(--destructive), hsl(330, 72%, 51%));
+}
+
+.gradient-success {
+  background: linear-gradient(135deg, var(--success), var(--primary));
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, hsl(260, 72%, 55%), hsl(200, 89%, 48%));
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, hsl(38, 92%, 50%), hsl(45, 90%, 60%));
+}
+
+.gradient-aurora {
+  background: linear-gradient(135deg,
+    hsl(160, 72%, 40%),
+    hsl(199, 89%, 48%),
+    hsl(260, 72%, 55%));
+}
+
+.gradient-dark {
+  background: linear-gradient(180deg, var(--bg-secondary), var(--bg));
+}
+
+.gradient-card {
+  background: linear-gradient(135deg, var(--card), var(--surface));
+}
+
+/* --- Texto con gradiente --- */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-warm {
+  background: linear-gradient(135deg, var(--warning), hsl(30, 90%, 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-purple {
+  background: linear-gradient(135deg, hsl(260, 72%, 65%), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   SECCIÓN 17: EFECTOS GLOW (BRILLOS)
+   Sombras de luz de colores para elementos destacados.
+   ============================================================ */
+
+.glow-primary {
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.glow-accent {
+  box-shadow: var(--shadow-glow-accent);
+}
+
+.glow-warning {
+  box-shadow: var(--shadow-glow-warning);
+}
+
+.glow-success {
+  box-shadow: 0 0 30px -5px hsla(142, 71%, 45%, 0.3);
+}
+
+.glow-destructive {
+  box-shadow: 0 0 30px -5px hsla(0, 72%, 51%, 0.3);
+}
+
+.glow-sm-primary {
+  box-shadow: 0 0 15px -3px var(--primary-30);
+}
+
+.glow-lg-primary {
+  box-shadow: 0 0 60px -10px var(--primary-50);
+}
+
+/* ============================================================
+   SECCIÓN 18: COMPONENTE — TARJETA GLASS (GLASSMORPHISM)
+   Efecto de cristal con desenfoque de fondo.
+   La tarjeta principal de la aplicación.
+   ============================================================ */
+
+.glass-card {
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.glass-card:hover {
+  background: hsla(210, 25%, 14%, 0.75);
+  border-color: var(--border-50);
+}
+
+/* Variante más sutil */
+.glass-card-light {
+  background: hsla(210, 25%, 12%, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+}
+
+/* Variante prominente (con más opacidad) */
+.glass-card-solid {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Variante con borde de color */
+.glass-card-primary {
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--primary-30);
+  border-radius: var(--radius);
+}
+
+.glass-card-accent {
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--accent-30);
+  border-radius: var(--radius);
+}
+
+.glass-card-warning {
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--warning-30);
+  border-radius: var(--radius);
+}
+
+.glass-card-destructive {
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--destructive-20);
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   SECCIÓN 19: COMPONENTE — LAYOUT (PÁGINA Y CONTENEDOR)
+   Estructura principal de las páginas de la aplicación.
+   ============================================================ */
+
+/* --- Página principal --- */
+.page {
+  min-height: 100vh;
+  padding-bottom: 5.5rem; /* Espacio para el nav inferior */
+}
+
+/* --- Contenedor centrado --- */
+.container {
+  max-width: 28rem;       /* 448px — ideal para móvil */
+  margin: 0 auto;
+  padding: var(--space-4);
+  width: 100%;
+}
+
+/* --- Wrapper de autenticación (pantalla centrada) --- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, var(--primary-10) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, var(--accent-10) 0%, transparent 50%);
+}
+
+/* --- Caja de autenticación --- */
+.auth-box {
+  width: 100%;
+  max-width: 24rem;        /* 384px */
+}
+
+.auth-box .logo {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.02em;
+}
+
+/* ============================================================
+   SECCIÓN 20: COMPONENTE — BOTONES
+   Sistema completo de botones: primario, secundario, contorno,
+   variantes de color y tamaños.
+   ============================================================ */
+
+/* --- Base de botón --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  font-family: var(--font-body);
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+  width: 100%;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Efecto ripple en botones */
+.btn::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: hsla(255, 100%, 100%, 0.15);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+  transition: 0s;
+}
+
+.btn:hover { opacity: 0.92; }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+/* --- Botón primario (gradiente verde-azul) --- */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--primary-fg);
+  box-shadow: 0 4px 14px var(--primary-30);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 6px 20px var(--primary-50);
+}
+
+/* --- Botón secundario (superficie) --- */
+.btn-secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--border-30);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+/* --- Botón de contorno (transparente con borde) --- */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-50);
+  color: var(--fg);
+}
+
+.btn-outline:hover {
+  background: var(--muted);
+  border-color: var(--border);
+}
+
+/* --- Botón de contorno primario --- */
+.btn-outline-primary {
+  background: transparent;
+  border: 1px solid var(--primary-50);
+  color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary-10);
+}
+
+/* --- Botón destructivo (eliminar/cancelar) --- */
+.btn-destructive {
+  background: var(--destructive);
+  color: white;
+  box-shadow: 0 4px 14px var(--destructive-20);
+}
+
+.btn-destructive:hover {
+  box-shadow: 0 6px 20px var(--destructive-20);
+}
+
+/* --- Botón de contorno destructivo --- */
+.btn-destructive-outline {
+  background: transparent;
+  border: 1px solid var(--destructive);
+  color: var(--destructive);
+}
+
+.btn-destructive-outline:hover {
+  background: var(--destructive-10);
+}
+
+/* --- Botón de advertencia --- */
+.btn-warning {
+  background: var(--warning);
+  color: hsl(210, 30%, 8%);
+  box-shadow: 0 4px 14px var(--warning-20);
+}
+
+/* --- Botón fantasma (solo texto) --- */
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: none;
+}
+
+.btn-ghost:hover {
+  background: var(--muted);
+}
+
+/* --- Botón éxito --- */
+.btn-success {
+  background: var(--success);
+  color: white;
+  box-shadow: 0 4px 14px var(--success-20);
+}
+
+/* --- Tamaños de botón --- */
+.btn-xs  { padding: 0.25rem 0.625rem; font-size: var(--text-xs); border-radius: var(--radius-sm); }
+.btn-sm  { padding: 0.375rem 0.75rem; font-size: var(--text-xs); }
+.btn-md  { padding: 0.5rem 1rem;      font-size: var(--text-sm); }
+.btn-lg  { padding: 0.75rem 1.5rem;   font-size: var(--text-base); }
+.btn-xl  { padding: 1rem 2rem;        font-size: var(--text-md); }
+
+/* --- Botones de ancho parcial --- */
+.btn-half     { width: calc(50% - var(--space-2)); }
+.btn-third    { width: calc(33.333% - var(--space-2)); }
+.btn-auto     { width: auto; }
+
+/* --- Botón iconográfico (circular) --- */
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  width: auto;
+}
+
+.btn-icon-sm {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  width: auto;
+}
+
+/* ============================================================
+   SECCIÓN 21: COMPONENTE — FORMULARIOS E INPUTS
+   Estilos para campos de texto, select, textarea y grupos
+   de formulario.
+   ============================================================ */
+
+/* --- Grupo de input con ícono --- */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-fg);
+  pointer-events: none;
+  transition: color var(--transition);
+  flex-shrink: 0;
+}
+
+.input-group:focus-within .icon {
+  color: var(--primary);
+}
+
+/* --- Input base --- */
+.input {
+  width: 100%;
+  padding: 0.625rem 0.75rem 0.625rem 2.5rem;
+  background: var(--muted);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--muted-fg);
+  opacity: 0.7;
+}
+
+.input:hover {
+  border-color: var(--border-50);
+}
+
+.input:focus {
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--primary-10);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.input-no-icon {
+  padding-left: 0.75rem;
+}
+
+/* --- Variantes de input --- */
+.input-error {
+  border-color: var(--destructive) !important;
+  box-shadow: 0 0 0 3px var(--destructive-10) !important;
+}
+
+.input-success {
+  border-color: var(--success) !important;
+  box-shadow: 0 0 0 3px var(--success-10) !important;
+}
+
+.input-warning {
+  border-color: var(--warning) !important;
+  box-shadow: 0 0 0 3px var(--warning-10) !important;
+}
+
+/* --- Input grande --- */
+.input-lg {
+  padding: 0.875rem 1rem 0.875rem 2.75rem;
+  font-size: var(--text-base);
+  border-radius: var(--radius-lg);
+}
+
+/* --- Select --- */
+.select {
+  width: 100%;
+  padding: 0.625rem 2.5rem 0.625rem 0.75rem;
+  background: var(--muted);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+}
+
+.select:hover {
+  border-color: var(--border-50);
+}
+
+.select:focus {
+  border-color: var(--primary);
+  background-color: var(--card);
+  box-shadow: 0 0 0 3px var(--primary-10);
+}
+
+.select option {
+  background: var(--card);
+  color: var(--fg);
+}
+
+/* --- Textarea --- */
+.textarea {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  background: var(--muted);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  outline: none;
+  resize: vertical;
+  min-height: 6rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  line-height: 1.6;
+}
+
+.textarea::placeholder {
+  color: var(--muted-fg);
+  opacity: 0.7;
+}
+
+.textarea:focus {
+  border-color: var(--primary);
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--primary-10);
+}
+
+/* --- Label de formulario --- */
+.label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.label-required::after {
+  content: ' *';
+  color: var(--destructive);
+}
+
+/* --- Mensaje de error de formulario --- */
+.field-error {
+  font-size: var(--text-xs);
+  color: var(--destructive);
+  margin-top: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* --- Mensaje de ayuda --- */
+.field-hint {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  margin-top: var(--space-1);
+}
+
+/* --- Checkbox y Radio personalizados --- */
+.checkbox-group,
+.radio-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"],
+.radio-group input[type="radio"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SECCIÓN 22: COMPONENTE — SEPARADOR (DIVIDER)
+   Línea divisora con texto central opcional.
+   ============================================================ */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-30);
+}
+
+.divider span {
+  color: var(--muted-fg);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  white-space: nowrap;
+  padding: 0 var(--space-2);
+}
+
+.divider-vertical {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border-30);
+}
+
+/* ============================================================
+   SECCIÓN 23: COMPONENTE — TARJETA DE BALANCE
+   La tarjeta principal del dashboard que muestra el saldo.
+   ============================================================ */
+
+.balance-card {
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de brillo en esquina superior derecha */
+.balance-card::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, hsla(255, 100%, 100%, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Patrón de puntos decorativo */
+.balance-card::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: -20px;
+  width: 180px;
+  height: 180px;
+  background-image: radial-gradient(circle, hsla(255, 100%, 100%, 0.1) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+  pointer-events: none;
+}
+
+.balance-card .amount {
+  font-size: var(--text-4xl);
+  font-family: var(--font-heading);
+  font-weight: var(--font-extrabold);
+  color: white;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.balance-card .label {
+  color: hsla(255, 100%, 100%, 0.8);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  letter-spacing: 0.02em;
+  margin-bottom: 0;
+}
+
+.balance-card .sub {
+  color: hsla(255, 100%, 100%, 0.65);
+  font-size: var(--text-xs);
+}
+
+/* Ícono del balance */
+.balance-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  background: hsla(255, 100%, 100%, 0.2);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Métricas adicionales del balance */
+.balance-stats {
+  display: flex;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid hsla(255, 100%, 100%, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.balance-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.balance-stat-value {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  color: white;
+}
+
+.balance-stat-label {
+  font-size: var(--text-xxs);
+  color: hsla(255, 100%, 100%, 0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   SECCIÓN 24: COMPONENTE — CUADRÍCULA DE ACCIONES RÁPIDAS
+   Los cuatro botones del dashboard: Tareas, Retirar, Anuncios, Historial.
+   ============================================================ */
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--fg);
+  transition:
+    background var(--transition),
+    transform var(--transition-bounce),
+    box-shadow var(--transition);
+  border-radius: var(--radius);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-btn:hover {
+  background: var(--muted);
+  transform: translateY(-2px);
+}
+
+.action-btn:active {
+  transform: scale(0.95) translateY(0);
+}
+
+.action-btn-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow var(--transition);
+}
+
+.action-btn-icon-primary {
+  background: var(--primary-20);
+}
+
+.action-btn-icon-accent {
+  background: var(--accent-20);
+}
+
+.action-btn-icon-warning {
+  background: var(--warning-20);
+}
+
+.action-btn-icon-muted {
+  background: var(--muted);
+}
+
+.action-btn span {
+  font-size: var(--text-xxs);
+  font-weight: var(--font-medium);
+  text-align: center;
+  color: var(--muted-fg);
+  line-height: 1.2;
+}
+
+/* ============================================================
+   SECCIÓN 25: COMPONENTE — INSIGNIA DE NIVEL
+   Tarjeta que muestra el nivel actual del usuario y el progreso.
+   ============================================================ */
+
+/* --- Barra de progreso de nivel --- */
+.progress-bar {
+  width: 100%;
+  height: 0.4rem;
+  background: var(--muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: var(--radius-full);
+  transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+/* Brillo animado en la barra de progreso */
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, hsla(255,100%,100%,0.3), transparent);
+  animation: progressShimmer 2s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Variantes de barra de progreso */
+.progress-bar-sm { height: 0.25rem; }
+.progress-bar-md { height: 0.5rem; }
+.progress-bar-lg { height: 0.75rem; }
+.progress-bar-xl { height: 1rem; border-radius: var(--radius); }
+
+.progress-fill-primary   { background: linear-gradient(90deg, var(--primary), var(--primary-light)); }
+.progress-fill-accent    { background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+.progress-fill-warning   { background: linear-gradient(90deg, var(--warning), var(--warning-light)); }
+.progress-fill-success   { background: linear-gradient(90deg, var(--success), var(--success-light)); }
+.progress-fill-purple    { background: linear-gradient(90deg, hsl(260, 72%, 55%), hsl(260, 72%, 65%)); }
+
+/* ============================================================
+   SECCIÓN 26: COMPONENTE — BANNER DE ANUNCIO
+   Espacio reservado para publicidad/anuncios dentro de la app.
+   ============================================================ */
+
+.ad-banner {
+  padding: var(--space-4);
+  text-align: center;
+  position: relative;
+}
+
+.ad-placeholder {
+  height: 4.5rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-fg);
+  font-size: var(--text-sm);
+  border: 2px dashed var(--border-30);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.ad-placeholder:hover {
+  background: var(--surface);
+  border-color: var(--border-50);
+}
+
+.ad-label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--text-xxs);
+  color: var(--muted-fg);
+  margin-bottom: var(--space-2);
+}
+
+/* Banner de tamaño grande */
+.ad-banner-lg .ad-placeholder {
+  height: 8rem;
+}
+
+/* ============================================================
+   SECCIÓN 27: COMPONENTE — FILTROS DE CATEGORÍA
+   Botones horizontales deslizables para filtrar tareas.
+   ============================================================ */
+
+.category-filters {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  padding-top: var(--space-1);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-btn {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  font-family: var(--font-body);
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition-bounce);
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.cat-btn:active {
+  transform: scale(0.95);
+}
+
+.cat-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--primary-fg);
+  box-shadow: 0 2px 10px var(--primary-30);
+}
+
+.cat-btn:not(.active) {
+  background: var(--card-70);
+  color: var(--muted-fg);
+  border: 1px solid var(--border-30);
+}
+
+.cat-btn:not(.active):hover {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border-50);
+}
+
+/* ============================================================
+   SECCIÓN 28: COMPONENTE — TARJETA DE TAREA
+   Ítem de lista de tarea con ícono, información y recompensa.
+   ============================================================ */
+
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  width: 100%;
+  text-align: left;
+  border: none;
+  cursor: pointer;
+  color: var(--fg);
+  font-family: var(--font-body);
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.task-card:hover {
+  background: var(--muted-hover);
+  transform: translateX(2px);
+}
+
+.task-card:active {
+  transform: scale(0.99);
+}
+
+.task-card.done {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.task-card.done:hover {
+  transform: none;
+  background: transparent;
+}
+
+/* Ícono de tarea */
+.task-icon-box {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  flex-shrink: 0;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+
+.task-icon-box.completed {
+  background: var(--primary-20);
+  box-shadow: 0 0 10px var(--primary-20);
+}
+
+.task-icon-box.ad-type     { background: var(--accent-20); }
+.task-icon-box.social-type { background: var(--warning-20); }
+.task-icon-box.share-type  { background: hsla(260, 72%, 55%, 0.2); }
+.task-icon-box.task-type   { background: var(--success-20); }
+
+/* Información de la tarea */
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-info p:first-child {
+  font-weight: var(--font-medium);
+  font-size: var(--text-sm);
+  color: var(--fg);
+  margin-bottom: var(--space-1);
+  line-height: 1.4;
+}
+
+.task-info p:last-child {
+  color: var(--muted-fg);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+
+/* Badge de recompensa */
+.task-reward {
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  background: var(--primary-10);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--primary-20);
+  flex-shrink: 0;
+}
+
+/* Badge de tipo de tarea */
+.task-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xxs);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  color: var(--muted-fg);
+  margin-top: var(--space-1);
+}
+
+/* ============================================================
+   SECCIÓN 29: COMPONENTE — BADGE / ETIQUETA DE ESTADO
+   Pequeñas etiquetas de estado para indicar aprobado, pendiente, etc.
+   ============================================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2rem var(--space-2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xxs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.badge-default     { background: var(--muted); color: var(--muted-fg); }
+.badge-primary     { background: var(--primary-20); color: var(--primary-light); }
+.badge-accent      { background: var(--accent-20); color: var(--accent-light); }
+.badge-warning     { background: var(--warning-20); color: var(--warning); }
+.badge-destructive { background: var(--destructive-20); color: var(--destructive-light); }
+.badge-success     { background: var(--success-20); color: var(--success-light); }
+.badge-purple      { background: hsla(260, 72%, 55%, 0.2); color: hsl(260, 72%, 75%); }
+
+/* Badge con indicador de punto */
+.badge-dot::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* Estado de retiro */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+}
+
+.status-pending   { color: var(--warning); }
+.status-approved  { color: var(--success); }
+.status-rejected  { color: var(--destructive); }
+.status-completed { color: var(--primary); }
+
+/* ============================================================
+   SECCIÓN 30: COMPONENTE — ÍTEM DE TRANSACCIÓN
+   Fila del historial de transacciones (ganancias y retiros).
+   ============================================================ */
+
+.txn-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  transition: background var(--transition);
+  border-radius: var(--radius);
+}
+
+.txn-item:hover {
+  background: var(--muted);
+}
+
+/* Ícono de transacción */
+.txn-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.txn-icon.earning    { background: var(--primary-20); color: var(--primary); }
+.txn-icon.withdrawal { background: var(--accent-20);  color: var(--accent); }
+.txn-icon.bonus      { background: var(--warning-20); color: var(--warning); }
+.txn-icon.penalty    { background: var(--destructive-20); color: var(--destructive); }
+
+/* Información de la transacción */
+.txn-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.txn-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: var(--fg);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txn-date {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+}
+
+/* Monto de la transacción */
+.txn-amount {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.txn-amount.positive { color: var(--primary); }
+.txn-amount.negative { color: var(--destructive); }
+
+/* ============================================================
+   SECCIÓN 31: COMPONENTE — TARJETA DE USUARIO (ADMIN)
+   Elemento de lista en el panel de administración.
+   ============================================================ */
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  transition: background var(--transition);
+  border-radius: var(--radius);
+}
+
+.user-card:hover {
+  background: var(--muted);
+}
+
+/* Avatar de usuario */
+.user-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  font-family: var(--font-heading);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-avatar-primary { background: var(--primary-20); color: var(--primary-light); }
+.user-avatar-accent  { background: var(--accent-20);  color: var(--accent-light); }
+.user-avatar-warning { background: var(--warning-20); color: var(--warning); }
+.user-avatar-purple  { background: hsla(260,72%,55%,0.2); color: hsl(260,72%,75%); }
+
+.user-info { flex: 1; min-width: 0; }
+
+.user-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-balance {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   SECCIÓN 32: COMPONENTE — FORMULARIO DE RETIRO
+   Tarjeta especial para solicitar retiros de dinero.
+   ============================================================ */
+
+.withdrawal-card {
+  padding: var(--space-5);
+}
+
+.withdrawal-card h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-1);
+}
+
+.withdrawal-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--muted);
+  border-radius: var(--radius);
+  margin: var(--space-2) 0;
+}
+
+.withdrawal-summary-label {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+}
+
+.withdrawal-summary-value {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--fg);
+  font-family: var(--font-heading);
+}
+
+/* ============================================================
+   SECCIÓN 33: COMPONENTE — PESTAÑAS (TABS)
+   Navegación por pestañas para el panel de administración.
+   ============================================================ */
+
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--muted);
+  padding: var(--space-1);
+  border-radius: var(--radius-lg);
+}
+
+.tab-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  font-family: var(--font-body);
+  border: none;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-btn.active {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-btn:not(.active) {
+  background: transparent;
+  color: var(--muted-fg);
+}
+
+.tab-btn:not(.active):hover {
+  color: var(--fg-secondary);
+}
+
+/* Pestañas estilo gradiente */
+.tabs-gradient .tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: var(--primary-fg);
+  box-shadow: 0 2px 10px var(--primary-30);
+}
+
+/* Pestañas subrayadas */
+.tabs-underline {
+  background: transparent;
+  padding: 0;
+  border-bottom: 1px solid var(--border-30);
+  border-radius: 0;
+  gap: 0;
+}
+
+.tabs-underline .tab-btn {
+  border-radius: 0;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabs-underline .tab-btn.active {
+  background: transparent;
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  box-shadow: none;
+}
+
+/* ============================================================
+   SECCIÓN 34: COMPONENTE — BARRA DE NAVEGACIÓN INFERIOR
+   Navegación fija en la parte inferior de la pantalla (mobile).
+   ============================================================ */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-fixed);
+  border-top: 1px solid var(--border-30);
+  padding: var(--space-1) var(--space-2);
+  /* Respeta el área segura en iPhones con muesca */
+  padding-bottom: max(var(--space-1), env(safe-area-inset-bottom));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.bottom-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+/* Botón de navegación */
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: var(--space-2) var(--space-3);
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  color: var(--muted-fg);
+  font-family: var(--font-body);
+  transition:
+    color var(--transition),
+    background var(--transition),
+    transform var(--transition-bounce);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  min-width: 3.5rem;
+}
+
+.nav-btn:hover {
+  color: var(--fg-secondary);
+  background: var(--muted);
+}
+
+.nav-btn:active {
+  transform: scale(0.92);
+}
+
+.nav-btn.active {
+  color: var(--primary);
+}
+
+/* Indicador de punto activo */
+.nav-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.nav-btn span {
+  font-size: var(--text-xxs);
+  font-weight: var(--font-medium);
+  letter-spacing: 0.01em;
+}
+
+/* Badge de notificación en nav */
+.nav-btn-badge {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  background: var(--destructive);
+  border-radius: 50%;
+  border: 2px solid var(--card);
+}
+
+/* ============================================================
+   SECCIÓN 35: COMPONENTE — TOAST (NOTIFICACIONES)
+   Mensajes emergentes de notificación en la esquina de la pantalla.
+   ============================================================ */
+
+.toast-container {
+  position: fixed;
+  top: var(--space-4);
+  right: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 22rem;
+  pointer-events: none;
+}
+
+.toast {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  box-shadow: var(--shadow-lg);
+  max-width: 100%;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%) scale(0.8);
+  }
+}
+
+.toast.hiding {
+  animation: toastSlideOut 0.25s ease-in forwards;
+}
+
+.toast-success {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+}
+
+.toast-error {
+  background: linear-gradient(135deg, var(--destructive), hsl(0, 72%, 40%));
+  color: white;
+}
+
+.toast-warning {
+  background: linear-gradient(135deg, var(--warning), hsl(38, 92%, 40%));
+  color: hsl(210, 30%, 8%);
+}
+
+.toast-info {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: white;
+}
+
+.toast-neutral {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border-30);
+}
+
+/* Ícono del toast */
+.toast-icon {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 1px;
+}
+
+/* Contenido del toast */
+.toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: 2px;
+}
+
+.toast-desc {
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+/* ============================================================
+   SECCIÓN 36: COMPONENTE — SPINNER / CARGANDO
+   Indicadores de carga de distintos tamaños y colores.
+   ============================================================ */
+
+.spinner {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--primary-20);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.spinner-xs  { width: 0.875rem; height: 0.875rem; border-width: 2px; }
+.spinner-sm  { width: 1rem;     height: 1rem;     border-width: 2px; }
+.spinner-md  { width: 1.5rem;   height: 1.5rem;   border-width: 2px; }
+.spinner-lg  { width: 2rem;     height: 2rem;     border-width: 3px; }
+.spinner-xl  { width: 3rem;     height: 3rem;     border-width: 3px; }
+
+.spinner-accent {
+  border-color: var(--accent-20);
+  border-top-color: var(--accent);
+}
+
+.spinner-warning {
+  border-color: var(--warning-20);
+  border-top-color: var(--warning);
+}
+
+.spinner-white {
+  border-color: hsla(255,100%,100%,0.2);
+  border-top-color: white;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Spinner de puntos */
+.spinner-dots {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.spinner-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.spinner-dots span:nth-child(2) { animation-delay: 0.2s; }
+.spinner-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotPulse {
+  0%, 60%, 100% { transform: scale(1); opacity: 0.5; }
+  30%           { transform: scale(1.5); opacity: 1; }
+}
+
+/* ============================================================
+   SECCIÓN 37: COMPONENTE — SKELETON (CARGA DE MARCADOR)
+   Animaciones de marcador de posición mientras carga el contenido.
+   ============================================================ */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    var(--surface) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius);
+}
+
+@keyframes skeletonShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+  height: 0.875rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-text-sm { height: 0.75rem; }
+.skeleton-text-lg { height: 1.125rem; }
+
+.skeleton-title {
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+  width: 60%;
+}
+
+.skeleton-avatar {
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.skeleton-card {
+  height: 5rem;
+  border-radius: var(--radius);
+}
+
+.skeleton-button {
+  height: 2.5rem;
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   SECCIÓN 38: COMPONENTE — ESTADO VACÍO
+   Pantalla cuando no hay contenido que mostrar al usuario.
+   ============================================================ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  gap: var(--space-4);
+}
+
+.empty-state-icon {
+  width: 4rem;
+  height: 4rem;
+  background: var(--muted);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-fg);
+}
+
+.empty-state-title {
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+  color: var(--fg);
+  margin-bottom: 0;
+}
+
+.empty-state-desc {
+  font-size: var(--text-sm);
+  color: var(--muted-fg);
+  max-width: 20rem;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SECCIÓN 39: COMPONENTE — STAT CARD (TARJETA ESTADÍSTICA)
+   Tarjetas pequeñas con métricas numéricas para el dashboard.
+   ============================================================ */
+
+.stat-card {
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card-value {
+  font-size: var(--text-2xl);
+  font-family: var(--font-heading);
+  font-weight: var(--font-extrabold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-card-label {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-card-icon {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-20);
+  color: var(--primary);
+}
+
+.stat-card-trend {
+  font-size: var(--text-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.stat-trend-up   { color: var(--success); }
+.stat-trend-down { color: var(--destructive); }
+
+/* ============================================================
+   SECCIÓN 40: COMPONENTE — NIVEL (BADGE DE NIVEL COMPLETO)
+   Insignia de nivel detallada con ícono, nombre y barra de progreso.
+   ============================================================ */
+
+.level-badge-full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.level-badge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.level-badge-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.level-icon {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.level-name {
+  font-weight: var(--font-bold);
+  font-size: var(--text-sm);
+  font-family: var(--font-heading);
+}
+
+.level-label {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+}
+
+.level-next {
+  text-align: right;
+}
+
+.level-next-label {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  margin-bottom: 2px;
+}
+
+.level-progress-bar {
+  width: 100%;
+  height: 0.4rem;
+  background: var(--muted);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.level-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  border-radius: var(--radius-full);
+  transition: width 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.level-progress-text {
+  font-size: var(--text-xxs);
+  color: var(--muted-fg);
+  text-align: right;
+  margin-top: var(--space-1);
+}
+
+/* ============================================================
+   SECCIÓN 41: COMPONENTE — MENSAJE DE ACTIVIDAD RECIENTE
+   Lista de actividad en el dashboard principal.
+   ============================================================ */
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-30);
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.activity-dot-primary { background: var(--primary); }
+.activity-dot-accent  { background: var(--accent); }
+.activity-dot-warning { background: var(--warning); }
+
+.activity-text {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--fg-secondary);
+}
+
+.activity-time {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  white-space: nowrap;
+}
+
+/* ============================================================
+   SECCIÓN 42: COMPONENTE — BARRA DE NAVEGACIÓN SUPERIOR
+   Header opcional con logo y acciones (avatar, notificaciones).
+   ============================================================ */
+
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: var(--card-70);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-30);
+  padding: var(--space-3) var(--space-4);
+}
+
+.top-nav-inner {
+  max-width: 28rem;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-nav-logo {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.top-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top-nav-action-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  border: none;
+  cursor: pointer;
+  color: var(--muted-fg);
+  transition: background var(--transition), color var(--transition);
+}
+
+.top-nav-action-btn:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+/* ============================================================
+   SECCIÓN 43: COMPONENTE — MODAL / DIÁLOGO
+   Ventana modal con fondo oscuro.
+   ============================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: var(--z-modal-backdrop);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: backdropIn 0.2s ease forwards;
+}
+
+@keyframes backdropIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--card);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  padding: var(--space-6);
+  border: 1px solid var(--border-30);
+  border-bottom: none;
+  animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-handle {
+  width: 2.5rem;
+  height: 4px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  margin: 0 auto var(--space-5);
+}
+
+.modal-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+  font-family: var(--font-heading);
+  margin-bottom: var(--space-2);
+}
+
+.modal-desc {
+  font-size: var(--text-sm);
+  color: var(--muted-fg);
+  line-height: 1.6;
+}
+
+/* Modal centrado (para desktop) */
+.modal-centered {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-30);
+  animation: modalFadeIn 0.2s ease forwards;
+  margin: var(--space-4);
+  max-width: 26rem;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   SECCIÓN 44: COMPONENTE — TOOLTIP
+   Información emergente al hacer hover sobre un elemento.
+   ============================================================ */
+
+.tooltip-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-tooltip);
+  transition: opacity var(--transition);
+  box-shadow: var(--shadow-md);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: var(--fg);
+}
+
+.tooltip-wrapper:hover .tooltip {
+  opacity: 1;
+}
+
+/* ============================================================
+   SECCIÓN 45: ANIMACIONES CSS
+   Conjunto completo de animaciones reutilizables.
+   ============================================================ */
+
+/* --- Entrada suave (fadeIn + slideUp) --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Variantes de animación de entrada */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up    { animation: fadeInUp    0.4s ease-out forwards; }
+.animate-fade-down  { animation: fadeInDown  0.4s ease-out forwards; }
+.animate-fade-left  { animation: fadeInLeft  0.4s ease-out forwards; }
+.animate-fade-right { animation: fadeInRight 0.4s ease-out forwards; }
+.animate-scale-in   { animation: scaleIn     0.3s ease-out forwards; }
+.animate-zoom-in    { animation: zoomIn      0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* Delay de animaciones para listas escalonadas */
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-250 { animation-delay: 250ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* --- Pulsación (para indicadores de carga o notificaciones) --- */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- Rebote (para alertas importantes) --- */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+  50%       { transform: translateY(-8px); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+/* --- Balanceo (para notificaciones de campana) --- */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-8deg); }
+  75%       { transform: rotate(8deg); }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+/* --- Flotación (para elementos decorativos) --- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* --- Brillo / shine (para botones CTA) --- */
+@keyframes shine {
+  from { transform: translateX(-100%) skewX(-20deg); }
+  to   { transform: translateX(300%) skewX(-20deg); }
+}
+
+.animate-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsla(255,100%,100%,0.2), transparent);
+  animation: shine 2.5s ease-in-out infinite;
+}
+
+/* --- Girar (spinner) --- */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Latido (para ícono de corazón o notificaciones) --- */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14%       { transform: scale(1.15); }
+  28%       { transform: scale(1); }
+  42%       { transform: scale(1.1); }
+  70%       { transform: scale(1); }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* --- Sacudida (para errores o alertas) --- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 50%, 90% { transform: translateX(-4px); }
+  30%, 70%      { transform: translateX(4px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ============================================================
+   SECCIÓN 46: UTILIDADES MISCELÁNEAS
+   Clases de utilidad que no encajan en otras categorías.
+   ============================================================ */
+
+/* --- Blur --- */
+.blur-sm  { filter: blur(4px); }
+.blur     { filter: blur(8px); }
+.blur-md  { filter: blur(12px); }
+.blur-lg  { filter: blur(20px); }
+
+/* --- Saturación y brillo --- */
+.grayscale   { filter: grayscale(100%); }
+.brightness-75  { filter: brightness(0.75); }
+.brightness-125 { filter: brightness(1.25); }
+
+/* --- Sombras de utilidad --- */
+.shadow-none { box-shadow: none; }
+.shadow-sm   { box-shadow: var(--shadow-sm); }
+.shadow      { box-shadow: var(--shadow); }
+.shadow-md   { box-shadow: var(--shadow-md); }
+.shadow-lg   { box-shadow: var(--shadow-lg); }
+.shadow-xl   { box-shadow: var(--shadow-xl); }
+.shadow-inner{ box-shadow: var(--shadow-inner); }
+
+/* --- Transiciones --- */
+.transition-none  { transition: none; }
+.transition-all   { transition: all var(--transition); }
+.transition-fast  { transition: all var(--transition-fast); }
+.transition-slow  { transition: all var(--transition-slow); }
+.transition-bounce{ transition: all var(--transition-bounce); }
+
+/* --- Aspect ratio --- */
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-video  { aspect-ratio: 16 / 9; }
+.aspect-portrait { aspect-ratio: 3 / 4; }
+
+/* --- Object fit --- */
+.object-contain { object-fit: contain; }
+.object-cover   { object-fit: cover; }
+.object-fill    { object-fit: fill; }
+
+/* --- Deshabilitar highlight táctil en móvil --- */
+.no-tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   SECCIÓN 47: COMPONENTE — INDICADOR DE NOTIFICACIÓN
+   Punto rojo de notificación en íconos y avatares.
+   ============================================================ */
+
+.notification-dot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--destructive);
+  border: 2px solid var(--bg);
+  animation: notificationPulse 2s ease-in-out infinite;
+}
+
+@keyframes notificationPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 var(--destructive-30); }
+  50%       { transform: scale(1.05); box-shadow: 0 0 0 4px transparent; }
+}
+
+.notification-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 1rem;
+  height: 1rem;
+  background: var(--destructive);
+  border-radius: var(--radius-full);
+  font-size: 0.6rem;
+  font-weight: var(--font-bold);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border: 2px solid var(--bg);
+}
+
+/* ============================================================
+   SECCIÓN 48: COMPONENTE — CHIP / ETIQUETA INTERACTIVA
+   Etiquetas con o sin botón de eliminación.
+   ============================================================ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  background: var(--muted);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--fg-secondary);
+  transition: background var(--transition), border-color var(--transition);
+  cursor: default;
+}
+
+.chip-removable {
+  cursor: pointer;
+}
+
+.chip-removable:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.chip-primary {
+  background: var(--primary-20);
+  border-color: var(--primary-30);
+  color: var(--primary-light);
+}
+
+.chip-accent {
+  background: var(--accent-20);
+  border-color: var(--accent-30);
+  color: var(--accent-light);
+}
+
+.chip-remove {
+  width: 14px;
+  height: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: currentColor;
+  opacity: 0.6;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: opacity var(--transition), background var(--transition);
+}
+
+.chip-remove:hover {
+  opacity: 1;
+  background: var(--destructive-20);
+}
+
+/* ============================================================
+   SECCIÓN 49: COMPONENTE — ACORDEÓN / COLAPSABLE
+   Sección expandible y colapsable para mostrar/ocultar contenido.
+   ============================================================ */
+
+.accordion {
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.accordion-item {
+  border-bottom: 1px solid var(--border-30);
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition: background var(--transition);
+}
+
+.accordion-trigger:hover {
+  background: var(--muted);
+}
+
+.accordion-chevron {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted-fg);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.accordion-item.open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-slow) ease;
+}
+
+.accordion-item.open .accordion-content {
+  max-height: 500px;
+}
+
+.accordion-body {
+  padding: 0 var(--space-4) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--muted-fg);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   SECCIÓN 50: RESPONSIVE — MEDIA QUERIES
+   Adaptaciones del layout para diferentes tamaños de pantalla.
+   ============================================================ */
+
+/* --- Pantallas muy pequeñas (< 360px) --- */
+@media (max-width: 359px) {
+  .container {
+    padding: var(--space-3);
+  }
+
+  .balance-card .amount {
+    font-size: var(--text-3xl);
+  }
+
+  .actions-grid {
+    gap: var(--space-1);
+  }
+
+  .action-btn {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .action-btn span {
+    font-size: 0.55rem;
+  }
+
+  .bottom-nav-inner .nav-btn {
+    padding: var(--space-2) var(--space-2);
+    min-width: auto;
+  }
+
+  .nav-btn span {
+    font-size: 0.55rem;
+  }
+}
+
+/* --- Pantallas pequeñas (360px - 480px) --- */
+@media (min-width: 360px) and (max-width: 479px) {
+  .container {
+    padding: var(--space-4);
+  }
+}
+
+/* --- Pantallas medianas (480px - 768px) --- */
+@media (min-width: 480px) {
+  .container {
+    padding: var(--space-5);
+  }
+
+  .balance-card .amount {
+    font-size: var(--text-4xl);
+  }
+
+  h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-2xl); }
+  h3 { font-size: var(--text-xl); }
+
+  .btn-lg  { padding: 0.875rem 1.75rem; }
+  .btn-xl  { padding: 1.125rem 2.25rem; }
+
+  .modal {
+    border-radius: var(--radius-xl);
+    margin: var(--space-4);
+    width: calc(100% - 2rem);
+    max-width: 26rem;
+  }
+
+  .modal-backdrop {
+    align-items: center;
+  }
+}
+
+/* --- Pantallas grandes (768px+) --- */
+@media (min-width: 768px) {
+  .container {
+    padding: var(--space-6);
+  }
+
+  .page {
+    padding-bottom: 2rem;
+  }
+
+  .bottom-nav {
+    display: none; /* Ocultar nav inferior en desktop */
+  }
+
+  /* Mostrar nav lateral en desktop si se implementa */
+  .sidebar {
+    display: flex;
+  }
+
+  .toast-container {
+    top: var(--space-6);
+    right: var(--space-6);
+  }
+
+  /* Layout desktop */
+  .desktop-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: var(--space-6);
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--space-6);
+  }
+}
+
+/* --- Pantallas muy grandes (1024px+) --- */
+@media (min-width: 1024px) {
+  .desktop-layout {
+    grid-template-columns: 280px 1fr;
+    gap: var(--space-8);
+    max-width: 72rem;
+  }
+}
+
+/* ============================================================
+   SECCIÓN 51: ACCESIBILIDAD
+   Estilos para usuarios con preferencias de accesibilidad.
+   ============================================================ */
+
+/* --- Modo de movimiento reducido --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-in,
+  .animate-fade-up,
+  .animate-fade-down,
+  .animate-fade-left,
+  .animate-fade-right,
+  .animate-scale-in,
+  .animate-zoom-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .progress-fill::after,
+  .animate-shine::after {
+    animation: none;
+  }
+
+  .skeleton {
+    animation: none;
+    background: var(--muted);
+  }
+}
+
+/* --- Contraste alto --- */
+@media (prefers-contrast: high) {
+  :root {
+    --border-30: hsla(210, 20%, 50%, 0.8);
+    --border-50: hsla(210, 20%, 60%, 0.9);
+    --muted-fg: hsl(210, 15%, 70%);
+    --fg-secondary: hsl(210, 15%, 85%);
+  }
+
+  .glass-card {
+    border-color: var(--border);
+  }
+
+  .input,
+  .select,
+  .textarea {
+    border-color: var(--border);
+  }
+}
+
+/* --- Tema oscuro (ya es el predeterminado, pero por si acaso) --- */
+@media (prefers-color-scheme: light) {
+  /* La app usa tema oscuro por defecto.
+     Si en el futuro se agrega soporte de tema claro,
+     se definen las overrides aquí. */
+}
+
+/* ============================================================
+   SECCIÓN 52: UTILIDADES DE IMPRESIÓN
+   Estilos para cuando el usuario imprime la página.
+   ============================================================ */
+
+@media print {
+  .bottom-nav,
+  .toast-container,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .glass-card {
+    background: white;
+    border: 1px solid #ccc;
+    box-shadow: none;
+  }
+
+  .gradient-text {
+    -webkit-text-fill-color: black;
+    background: none;
+    color: black;
+  }
+
+  .page {
+    padding-bottom: 0;
+  }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75rem;
+    color: #666;
+  }
+}
+
+/* ============================================================
+   SECCIÓN 53: VARIABLES DE TEMA DINÁMICO
+   Variables que se pueden cambiar dinámicamente con JavaScript
+   para soporte de temas personalizados.
+   ============================================================ */
+
+/* Tema verde esmeralda (predeterminado) */
+[data-theme="emerald"] {
+  --primary: hsl(160, 72%, 40%);
+  --primary-light: hsl(160, 72%, 50%);
+  --primary-dark: hsl(160, 72%, 30%);
+  --accent: hsl(199, 89%, 48%);
+}
+
+/* Tema violeta */
+[data-theme="violet"] {
+  --primary: hsl(260, 72%, 55%);
+  --primary-light: hsl(260, 72%, 65%);
+  --primary-dark: hsl(260, 72%, 45%);
+  --accent: hsl(290, 70%, 60%);
+}
+
+/* Tema dorado */
+[data-theme="gold"] {
+  --primary: hsl(38, 92%, 50%);
+  --primary-light: hsl(38, 92%, 60%);
+  --primary-dark: hsl(38, 92%, 40%);
+  --accent: hsl(20, 90%, 55%);
+}
+
+/* Tema rojo */
+[data-theme="red"] {
+  --primary: hsl(0, 72%, 51%);
+  --primary-light: hsl(0, 72%, 61%);
+  --primary-dark: hsl(0, 72%, 41%);
+  --accent: hsl(330, 72%, 55%);
+}
+
+/* Tema cian */
+[data-theme="cyan"] {
+  --primary: hsl(180, 72%, 40%);
+  --primary-light: hsl(180, 72%, 50%);
+  --primary-dark: hsl(180, 72%, 30%);
+  --accent: hsl(199, 89%, 48%);
+}
+
+/* ============================================================
+   SECCIÓN 54: COMPONENTE — TARJETA DE REFERIDO
+   Tarjeta para mostrar el link de referido y estadísticas.
+   ============================================================ */
+
+.referral-card {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.referral-code-box {
+  display: flex;
+  align-items: center;
+  background: var(--muted);
+  border: 1px solid var(--border-30);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.referral-code-text {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-family: var(--font-mono);
+  font-weight: var(--font-medium);
+  color: var(--primary-light);
+  letter-spacing: 0.05em;
+}
+
+.referral-copy-btn {
+  padding: var(--space-3) var(--space-4);
+  background: var(--primary-20);
+  border: none;
+  cursor: pointer;
+  color: var(--primary);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  font-family: var(--font-body);
+  transition: background var(--transition);
+  white-space: nowrap;
+}
+
+.referral-copy-btn:hover {
+  background: var(--primary-30);
+}
+
+.referral-stats {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.referral-stat {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-3);
+  background: var(--muted);
+  border-radius: var(--radius);
+}
+
+.referral-stat-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--primary);
+}
+
+.referral-stat-label {
+  font-size: var(--text-xxs);
+  color: var(--muted-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   SECCIÓN 55: COMPONENTE — CONTADOR / NÚMERO ANIMADO
+   Tarjeta con número grande para estadísticas destacadas.
+   ============================================================ */
+
+.counter-card {
+  padding: var(--space-5);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.counter-value {
+  font-family: var(--font-heading);
+  font-size: var(--text-4xl);
+  font-weight: var(--font-extrabold);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: var(--space-2);
+}
+
+.counter-label {
+  font-size: var(--text-sm);
+  color: var(--muted-fg);
+  font-weight: var(--font-medium);
+}
+
+.counter-subtext {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  margin-top: var(--space-1);
+}
+
+/* ============================================================
+   SECCIÓN 56: COMPONENTE — BANNER HERO
+   Banner grande para páginas de bienvenida o sección principal.
+   ============================================================ */
+
+.hero-banner {
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    var(--primary-10) 0%,
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: var(--text-3xl);
+  font-family: var(--font-heading);
+  font-weight: var(--font-extrabold);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: var(--space-4);
+}
+
+.hero-subtitle {
+  font-size: var(--text-md);
+  color: var(--muted-fg);
+  line-height: 1.6;
+  max-width: 20rem;
+  margin: 0 auto var(--space-8);
+}
+
+/* ============================================================
+   SECCIÓN 57: PÁGINA LOGO / SPLASH
+   Pantalla de carga inicial con el logo de EarnFlow.
+   ============================================================ */
+
+.splash-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  background-image:
+    radial-gradient(ellipse at 30% 30%, var(--primary-10) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, var(--accent-10) 0%, transparent 50%);
+}
+
+.splash-logo {
+  font-size: var(--text-4xl);
+  font-family: var(--font-heading);
+  font-weight: var(--font-extrabold);
+  letter-spacing: -0.04em;
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.splash-tagline {
+  font-size: var(--text-sm);
+  color: var(--muted-fg);
+  animation: fadeIn 0.6s 0.2s ease-out both;
+}
+
+.splash-spinner {
+  animation: fadeIn 0.6s 0.4s ease-out both;
+}
+
+/* ============================================================
+   SECCIÓN 58: UTILIDADES ESPECIALES PARA EarnFlow
+   Clases de utilidad específicas de la aplicación EarnFlow.
+   ============================================================ */
+
+/* Saldo formateado con signo de dólar */
+.money-display {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.02em;
+}
+
+.money-display .currency-symbol {
+  font-size: 0.6em;
+  vertical-align: super;
+  font-weight: var(--font-semibold);
+  letter-spacing: 0;
+}
+
+/* Insignia de admin */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  background: var(--warning-20);
+  border: 1px solid var(--warning-30);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xxs);
+  font-weight: var(--font-semibold);
+  color: var(--warning);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Indicador de conexión */
+.online-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--success);
+  font-weight: var(--font-medium);
+}
+
+.online-indicator::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: notificationPulse 2s infinite;
+}
+
+/* Mensaje de bienvenida animado */
+.welcome-text {
+  font-size: var(--text-2xl);
+  font-family: var(--font-heading);
+  font-weight: var(--font-extrabold);
+  letter-spacing: -0.02em;
+  animation: fadeInDown 0.5s ease-out forwards;
+}
+
+/* Tarjeta de misión diaria */
+.daily-mission-card {
+  border: 1px solid var(--primary-30);
+  background: var(--primary-10);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  position: relative;
+  overflow: hidden;
+}
+
+.daily-mission-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, var(--primary-10) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.daily-mission-icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.daily-mission-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-mission-title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--primary-light);
+  margin-bottom: 2px;
+}
+
+.daily-mission-desc {
+  font-size: var(--text-xs);
+  color: var(--primary-light);
+  opacity: 0.8;
+}
+
+.daily-mission-reward {
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: var(--font-extrabold);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* Racha (streak) de días consecutivos */
+.streak-card {
+  padding: var(--space-4);
+  text-align: center;
+  background: var(--warning-10);
+  border: 1px solid var(--warning-20);
+  border-radius: var(--radius);
+}
+
+.streak-count {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-extrabold);
+  color: var(--warning);
+  letter-spacing: -0.03em;
+}
+
+.streak-label {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: var(--space-1);
+}
+
+/* ============================================================
+   SECCIÓN 59: COMPONENTE — TARJETA DE MÉTODO DE PAGO
+   Visualización de métodos de retiro disponibles.
+   ============================================================ */
+
+.payment-method-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border-30);
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-body);
+  color: var(--fg);
+}
+
+.payment-method-card:hover {
+  border-color: var(--primary-50);
+  background: var(--primary-10);
+}
+
+.payment-method-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-10);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.payment-method-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.payment-method-name {
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+}
+
+.payment-method-desc {
+  font-size: var(--text-xs);
+  color: var(--muted-fg);
+}
+
+.payment-method-radio {
+  margin-left: auto;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition);
+}
+
+.payment-method-card.selected .payment-method-radio {
+  border-color: var(--primary);
+}
+
+.payment-method-card.selected .payment-method-radio::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   SECCIÓN 60: FINAL — CLASES DE COMPATIBILIDAD Y LEGACY
+   Mantenemos las clases del archivo CSS original para compatibilidad.
+   ============================================================ */
+
+/* Compatibilidad con clases originales de style.css */
+.level-bar      { width: 100%; height: 0.5rem; background: var(--muted); border-radius: var(--radius-full); overflow: hidden; margin-top: var(--space-2); }
+.level-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: var(--radius-full); transition: width 0.3s; }
+
+/* Logo size para la página de auth */
+.auth-box .logo { font-size: var(--text-2xl); }
+
+/* Clases de flex del original */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-center { justify-content: center; }
+.gap-1 { gap: var(--space-1); }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.flex-1 { flex: 1; min-width: 0; }
+.w-full { width: 100%; }
+
+/* Márgenes y paddings del original */
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.p-2  { padding: var(--space-2); }
+.p-3  { padding: var(--space-3); }
+.p-4  { padding: var(--space-4); }
+.p-5  { padding: var(--space-5); }
+.p-6  { padding: var(--space-6); }
+.py-6 { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.py-10{ padding-top: var(--space-10); padding-bottom: var(--space-10); }
+
+/* ============================================================
+   FIN DEL ARCHIVO styles.css
+   Total: ~2100+ líneas de CSS profesional para EarnFlow
+   ============================================================ */
